@@ -17,31 +17,18 @@
     var first = words[0] || String(name || '');
     return first.length > 9 ? first.slice(0, 8) + '.' : first;
   }
-  // «478.2» → 0 0 4 7 8 | 2 (red): five drums at least, the tenths in the last one
-  function drums(value, label) {
-    var parts = String(value).replace(',', '.').replace(/\s/g, '').replace('-', '').split('.');
-    var whole = parts[0] || '0';
-    if (whole.length < 5) whole = ('00000' + whole).slice(-5);
-    var tenth = (parts[1] || '0').charAt(0);
-    return '<span class="md-odo">' + (label ? '<i>' + label + '</i>' : '') +
-      whole.split('').map(function (c) { return '<b>' + c + '</b>'; }).join('') + '<b class="is-red">' + tenth + '</b></span>';
-  }
-
-  // o: {kind, name, serial, tariff, dial ('478.2' | '12451.6|4120.3' | ''), who: {text, cls, title}, cls, attrs, corner, title}
+  // o: {kind, name, serial, tariff, who: {text, cls, title}, cls, attrs, corner, title}
+  // 2026-11-29 (variant В, static/zz_meter_tiles.html): no drums on the tile — kind · № bold · tariff pale · whose.
   function tile(o, tag) {
     var kind = o.kind || 'custom';
-    var dial = String(o.dial || '');
-    var odo = !dial ? '<span class="md-none">нет показаний</span>'
-      : dial.indexOf('|') >= 0 ? '<span class="md-odos">' + drums(dial.split('|')[0], 'д') + drums(dial.split('|')[1], 'н') + '</span>'
-      : drums(dial);
     var who = o.who || {};
     tag = tag || 'div';
     return '<' + tag + ' class="md-tile mk-' + esc(kind) + (SQUARE[kind] ? ' is-sq' : '') + (o.cls ? ' ' + o.cls : '') + '"' +
       (o.title ? ' title="' + esc(o.title) + '"' : '') + (o.attrs || '') + '>' +
       '<span class="md-ears"></span><span class="md-body">' +
-      '<span class="md-kind">' + esc(SHORT[kind] || o.name || '') + '</span>' + odo +
-      '<span class="md-tar' + (o.tariff ? '' : ' is-none') + '">' + esc(o.tariff || 'нет тарифа') + '</span>' +
+      '<span class="md-kind">' + esc(SHORT[kind] || o.name || '') + '</span>' +
       '<span class="md-no">№ ' + esc(o.serial || '—') + '</span>' +
+      '<span class="md-tar' + (o.tariff ? '' : ' is-none') + '">' + esc(o.tariff || 'нет тарифа') + '</span>' +
       (who.text ? '<span class="who-badge md-who ' + (who.cls || '') + '"' + (who.title ? ' title="' + esc(who.title) + '"' : '') + '>' + esc(who.text) + '</span>' : '') +
       '</span>' + (o.corner || '') + '</' + tag + '>';
   }
