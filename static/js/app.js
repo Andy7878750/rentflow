@@ -1813,6 +1813,21 @@
     });
   }
   initFades(document);
+  // Anything drawn later (service window, meter tiles, «Оплаты»…) fades too, without each place remembering to ask (2026-11-29).
+  if (window.MutationObserver) {
+    var fadeQueued = false;
+    new MutationObserver(function (records) {
+      if (fadeQueued) return;
+      var found = records.some(function (r) {
+        return Array.prototype.some.call(r.addedNodes, function (n) {
+          return n.nodeType === 1 && (n.matches('.fade') || n.querySelector('.fade'));
+        });
+      });
+      if (!found) return;
+      fadeQueued = true;
+      requestAnimationFrame(function () { fadeQueued = false; initFades(document); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
 
   // «Все услуги», «Тарифы», «Счётчики» (2026-11-23): filters right in the row of column names — th[data-filter]:
   // a funnel after the name; a click — the column's values to choose one («Все» — off), the choice lights the name
