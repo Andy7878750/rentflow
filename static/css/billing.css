@@ -323,14 +323,14 @@
   margin-right: 8px;
 }
 
-/* «Ввод за месяц ‹ Ноябрь 2026 ›» on one line; «⇅» — a square icon button after «Добавить услугу» (2026-11-25). */
+/* «Услуги за месяц», under it «‹ Ноябрь 2026 ›» (2026-11-29: the month on a line of its own, so «+ Добавить услугу»
+   keeps its words even in a narrow column — a lone «+» wasn't enough); «⇅» — a square icon button after it (2026-11-25). */
 .obj-month .section-actions .order-on { width: 39px; height: 39px; padding: 0; justify-content: center; }  /* = «Добавить услугу» */
-/* A narrow column: the month stays on the title's line, «Добавить услугу» becomes «+» (the words — in its tooltip). */
-.obj-month .section-head > div:first-child { flex-wrap: nowrap; }
+.obj-month .section-actions .order-add { white-space: nowrap; }
+.obj-month .section-head > div:first-child { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; min-width: 0; }
 .obj-month .section-head h2 { white-space: nowrap; }
-@container month (max-width: 600px) {
-  .obj-month .section-actions .order-add { width: 39px; height: 39px; padding: 0; gap: 0; justify-content: center; font-size: 0; }
-}
+/* the drawn «‹» — under the title's first letter (measured: the chevron sits 13px into its button) */
+.obj-month .section-head .month-switch { margin-left: -13px; }
 
 .obj-month .section-head > div {
   display: flex;
