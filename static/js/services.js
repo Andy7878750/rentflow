@@ -342,17 +342,15 @@
       var text = m.who === 'common' ? 'Общий' : m.who === 'owner' ? 'Платите вы' : tname(m.who);
       return '<span class="who-badge sv-mli-who' + (/^[0-9]+$/.test(String(m.who)) ? ' is-tenant' : '') + '" title="' + esc(text) + '">' + esc(text) + '</span>';
     }
-    // The head of «Выберите счётчики» (2026-11-27): a warning as a badge after the caption, «+ Счётчик» — a link on the
-    // right (a tile «+ Добавить» among the meters looked like creating an object, the user).
+    // The head of «Выберите счётчики» (2026-11-27): a warning as a badge after the caption. No «+ Счётчик» here
+    // (2026-11-29, the user crossed it out): meters are added in the object window.
     function meterTilesHead(s) {
       var ids = allMeterIds();
       var free = ids.filter(function (id) { return !takenBy(byId(S.meters, id)); });
-      var warn = !ids.length ? ['У объекта нет счётчиков', 'Добавьте счётчик — справа «+ Счётчик».']
-        : !free.length && !s.meters.length ? ['Все счётчики уже в услугах', 'Для этой услуги добавьте новый счётчик — справа «+ Счётчик».'] : null;
+      var warn = !ids.length ? ['У объекта нет счётчиков', 'Счётчики добавляются в окне объекта.']
+        : !free.length && !s.meters.length ? ['Все счётчики уже в услугах', 'Новый счётчик добавляется в окне объекта.'] : null;
       return 'Выберите счётчики' +
-        (warn ? '<span class="sv-badge-warn" title="' + esc(warn[1]) + '">' + svg(CP_ICON.warn) + esc(warn[0]) + '</span>' : '') +
-        '<a href="' + esc(S.urls.object) + '" data-modal data-svc-return="' + esc(S.urls.window) + '" class="sv-head-link"' +
-        ' title="Новый счётчик объекта — откроется окно объекта, потом вернётесь сюда">+ Счётчик</a>';
+        (warn ? '<span class="sv-badge-warn" title="' + esc(warn[1]) + '">' + svg(CP_ICON.warn) + esc(warn[0]) + '</span>' : '');
     }
     function meterTiles(s) {
       var ids = allMeterIds();
