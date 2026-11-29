@@ -15,8 +15,8 @@
       {% comment %}How the objects are shown (2026-11-23): «Плашки» (default) or «Таблица»; remembered in rentflow.objView,
          set on the page before it is drawn (the script under the list) — nothing flickers.{% endcomment %}
       <div class="segmented seg-fill view-switch" role="radiogroup" aria-label="Вид">
-        <label title="Плашками"><input type="radio" name="obj_view" value="cards" checked><span><svg class="icon"><use href="#i-blocks"/></svg>Плашки</span></label>
-        <label title="Таблицей"><input type="radio" name="obj_view" value="table"><span><svg class="icon"><use href="#i-menu"/></svg>Таблица</span></label>
+        <label title="Плашками"><input type="radio" name="obj_view" value="cards" checked aria-label="Плашками"><span><svg class="icon"><use href="#i-blocks"/></svg></span></label>
+        <label title="Таблицей"><input type="radio" name="obj_view" value="table" aria-label="Таблицей"><span><svg class="icon"><use href="#i-menu"/></svg></span></label>
       </div>
     {% endif %}
     <a href="{% url 'property_create' %}" data-modal class="btn btn-primary btn-auto">

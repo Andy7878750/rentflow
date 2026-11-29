@@ -1983,20 +1983,24 @@ body.is-dragging .morder-row:not(.is-moving) { pointer-events: none; }
   gap: 12px;
 }
 
+/* Icons only (2026-11-29): as tall as «Добавить объект» next to it (stretched to the row), each half a square. */
 .view-switch {
-  --fl-h: 38px;
+  height: auto;
+}
+
+.view-switch label {
+  flex: none;
+  width: 40px;  /* square: the button is 46px, the track's padding 3px */
 }
 
 .view-switch span {
-  gap: 6px;
-  padding: 0 12px;
-  font-size: 13px;
+  padding: 0;
   cursor: pointer;
 }
 
 .view-switch .icon {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 
 .obj-views[data-view="cards"] .obj-table-wrap,
@@ -2020,12 +2024,9 @@ body.is-dragging .morder-row:not(.is-moving) { pointer-events: none; }
   .svc-table.obj-table th:nth-child(6) { width: 68px; }
 }
 
-@media (max-width: 720px) {
-  .view-switch span { padding: 0 8px; }
-}
-
 .head-actions .view-switch {
-  align-self: center;  /* .segmented sits at the top of its row elsewhere; here — in the middle of the button */
+  align-self: stretch;  /* the height of the «Добавить объект» button */
+  height: auto;
 }
 
 /* Object page, a «Расход» meter (2026-11-23): «Было» is what the meter shows (last «стало» + the usages typed since),
