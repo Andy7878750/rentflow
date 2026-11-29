@@ -18,12 +18,8 @@
     return first.length > 9 ? first.slice(0, 8) + '.' : first;
   }
   // o: {kind, name, serial, tariff, who: {text, cls, title}, cls, attrs, corner, title}
-  // 2026-11-29 (variant В): no drums on the tile — kind · № in light cells (variant Д, a digit a cell) · tariff pale ·
-  // whose. Whatever is too long fades out (.fade, app.js), never «…».
-  function serialCells(serial) {
-    if (!serial) return '<span class="md-sn"><i>№</i>—</span>';
-    return '<span class="md-sn fade"><i>№</i>' + String(serial).split('').map(function (c) { return '<b>' + esc(c) + '</b>'; }).join('') + '</span>';
-  }
+  // 2026-11-29 (variant В): no drums on the tile — kind · «№ …» bold · tariff pale · whose. Whatever is too long fades
+  // out (.fade, app.js), never «…». (The number in cells was tried and dropped the same day.)
   function tile(o, tag) {
     var kind = o.kind || 'custom';
     var who = o.who || {};
@@ -32,7 +28,7 @@
       (o.title ? ' title="' + esc(o.title) + '"' : '') + (o.attrs || '') + '>' +
       '<span class="md-ears"></span><span class="md-body">' +
       '<span class="md-kind fade">' + esc(SHORT[kind] || o.name || '') + '</span>' +
-      serialCells(o.serial) +
+      '<span class="md-no fade">№ ' + esc(o.serial || '—') + '</span>' +
       '<span class="md-tar fade' + (o.tariff ? '' : ' is-none') + '">' + esc(o.tariff || 'нет тарифа') + '</span>' +
       (who.text ? '<span class="who-badge md-who ' + (who.cls || '') + '"' + (who.title ? ' title="' + esc(who.title) + '"' : '') + '><span class="fade">' + esc(who.text) + '</span></span>' : '') +
       '</span>' + (o.corner || '') + '</' + tag + '>';
